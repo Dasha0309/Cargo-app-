@@ -4,9 +4,9 @@ import 'package:sqflite/sqflite.dart';
 import '../core/app_config.dart';
 import '../core/password_hasher.dart';
 
-/// SQLite санг нээж, анх үүсэхэд хүснэгт болон туршилтын админыг үүсгэнэ.
+/// SQLite сантай ажиллах анги.
 class AppDatabase {
-  /// Тестэд [factory], [path]-аар санах ойн сан дамжуулна.
+  /// Тестэд файлын оронд санах ойн сан өгч болно.
   AppDatabase({this.factory, this.path});
 
   static const int _version = 1;
@@ -15,13 +15,16 @@ class AppDatabase {
   final String? path;
   Database? _database;
 
+  /// Санг буцаана. Нээгээгүй бол эхлээд нээнэ.
   Future<Database> get database async => _database ??= await _open();
 
+  /// Санг хаана.
   Future<void> close() async {
     await _database?.close();
     _database = null;
   }
 
+  /// cargo.db файлыг нээнэ. Анх удаа бол хүснэгтүүдийг үүсгэнэ.
   Future<Database> _open() async {
     final dbFactory = factory ?? databaseFactory;
     final dbPath =
@@ -30,13 +33,14 @@ class AppDatabase {
       dbPath,
       options: OpenDatabaseOptions(
         version: _version,
-        // SQLite гадаад түлхүүрийг анхдагчаар шалгадаггүй.
+        // Үүнийг асаахгүй бол SQLite хүснэгтийн холбоосыг шалгахгүй.
         onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
         onCreate: _create,
       ),
     );
   }
 
+  /// 3 хүснэгт үүсгээд туршилтын админыг нэмнэ.
   static Future<void> _create(Database db, int version) async {
     await db.execute('''
       CREATE TABLE users (

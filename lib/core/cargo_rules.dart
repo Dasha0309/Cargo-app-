@@ -4,21 +4,28 @@ import '../models/cargo_status.dart';
 import 'app_config.dart';
 import 'app_exception.dart';
 
-/// Ачаатай холбоотой системийн дүрэм ба эрхийн шалгалт.
-///
-/// UI болон өгөгдлийн сангаас хамаарахгүй тул тусад нь тестлэгдэнэ.
+/// Ачааны дүрэм, хэн юу хийж болохыг энд шалгана.
 class CargoRules {
   const CargoRules._();
 
+  /// Админ бүх ачааг, хэрэглэгч зөвхөн өөрийнхийг харна.
   static bool canView(AppUser user, Cargo cargo) =>
       user.isAdmin || cargo.ownerId == user.id;
 
-  /// Засах, устгах: зөвхөн эзэн нь, зөвхөн «Бүртгүүлсэн» төлөвт.
+  /// Ачааг зөвхөн хэрэглэгч нэмнэ, админ нэмэхгүй.
+  static void checkCreate(AppUser user) {
+    if (user.isAdmin) {
+      throw const AppException('Ачааг зөвхөн хэрэглэгч нэмнэ');
+    }
+  }
+
+  /// Засах, устгах товч харуулах эсэхийг шийднэ.
   static bool canModify(AppUser user, Cargo cargo) =>
       !user.isAdmin &&
       cargo.ownerId == user.id &&
       cargo.status == CargoStatus.registered;
 
+  /// Засах, устгах эрхгүй бол алдаа өгнө.
   static void checkModify(AppUser user, Cargo cargo) {
     if (user.isAdmin || cargo.ownerId != user.id) {
       throw const AppException('Зөвхөн өөрийн ачааг засах, устгах боломжтой');
@@ -30,6 +37,7 @@ class CargoRules {
     }
   }
 
+  /// Жин бүртгэж болох эсэхийг шалгана.
   static void checkSetWeight(AppUser user, Cargo cargo, int weightGrams) {
     _checkAdmin(user);
     if (cargo.status != CargoStatus.atWarehouse) {
@@ -40,7 +48,7 @@ class CargoRules {
     }
   }
 
-  /// [target] руу шилжиж болохгүй бол [AppException] шиднэ.
+  /// Төлөв яг нэг алхам урагшилж байгаа эсэхийг шалгана.
   static void checkTransition(AppUser user, Cargo cargo, CargoStatus target) {
     _checkAdmin(user);
     if (cargo.status.next == null) {
@@ -54,6 +62,7 @@ class CargoRules {
     }
   }
 
+  /// Админ биш бол алдаа өгнө.
   static void _checkAdmin(AppUser user) {
     if (!user.isAdmin) {
       throw const AppException('Энэ үйлдлийг зөвхөн админ хийнэ');

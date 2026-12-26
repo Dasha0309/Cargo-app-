@@ -1,5 +1,6 @@
 import 'cargo_status.dart';
 
+/// Нэг ачааны мэдээлэл.
 class Cargo {
   const Cargo({
     required this.id,
@@ -12,6 +13,7 @@ class Cargo {
     this.price,
   });
 
+  /// Сангийн мөрөөс ачаа үүсгэнэ.
   factory Cargo.fromMap(Map<String, Object?> map) => Cargo(
     id: map['id']! as int,
     ownerId: map['owner_id']! as int,

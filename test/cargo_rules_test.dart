@@ -24,6 +24,7 @@ const stranger = AppUser(
   role: UserRole.customer,
 );
 
+/// Тестэд ашиглах ачаа үүсгэнэ.
 Cargo cargo(CargoStatus status, {int? weightGrams}) => Cargo(
   id: 1,
   ownerId: owner.id,

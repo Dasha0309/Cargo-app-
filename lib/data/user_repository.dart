@@ -5,12 +5,13 @@ import '../core/password_hasher.dart';
 import '../models/app_user.dart';
 import 'app_database.dart';
 
+/// users хүснэгттэй ажиллана.
 class UserRepository {
   const UserRepository(this._appDatabase);
 
   final AppDatabase _appDatabase;
 
-  /// Аппаас бүртгүүлсэн хүн үргэлж «Хэрэглэгч» ролетой.
+  /// Шинэ хэрэглэгч бүртгэнэ. Роль нь үргэлж customer.
   Future<AppUser> register({
     required String name,
     required String phone,
@@ -42,7 +43,7 @@ class UserRepository {
     }
   }
 
-  /// Утас, нууц үг таарвал хэрэглэгчийг, үгүй бол null буцаана.
+  /// Утас, нууц үгийг шалгана. Буруу бол null буцаана.
   Future<AppUser?> authenticate(String phone, String password) async {
     final db = await _appDatabase.database;
     final rows = await db.query(
@@ -58,5 +59,12 @@ class UserRepository {
       expectedHash: row['password_hash']! as String,
     );
     return matches ? AppUser.fromMap(row) : null;
+  }
+
+  /// Хэрэглэгчийг id-аар нь олно. Байхгүй бол null.
+  Future<AppUser?> findById(int id) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query('users', where: 'id = ?', whereArgs: [id]);
+    return rows.isEmpty ? null : AppUser.fromMap(rows.single);
   }
 }

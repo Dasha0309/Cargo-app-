@@ -1,4 +1,4 @@
-/// Ачааны төлөв. Дараалал нь шилжих дараалалтай ижил байна.
+/// Ачааны 5 төлөв, шилжих дарааллаараа.
 enum CargoStatus {
   registered('registered', 'Бүртгүүлсэн'),
   atWarehouse('at_warehouse', 'Агуулахад ирсэн'),
@@ -14,10 +14,11 @@ enum CargoStatus {
   /// Дэлгэцэд харуулах нэр.
   final String label;
 
-  /// Дараагийн төлөв. Сүүлийн төлөвт null.
+  /// Дараагийн төлөв. «Олгосон» бол null.
   CargoStatus? get next =>
       this == CargoStatus.values.last ? null : CargoStatus.values[index + 1];
 
+  /// Сангаас уншсан текстийг төлөв болгоно.
   static CargoStatus fromCode(String code) =>
       values.firstWhere((status) => status.code == code);
 }

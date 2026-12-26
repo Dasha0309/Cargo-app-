@@ -43,8 +43,9 @@ lib/
   models/     AppUser, Cargo, CargoStatus, StatusHistory
   data/       SQLite сан, repository (SQL зөвхөн энд байна)
   providers/  төлөв удирдлага (Provider)
-  router/     go_router-ийн замууд
-  screens/    дэлгэцүүд
+  router/     замууд, ролийн redirect хамгаалалт
+  screens/    auth, customer, admin дэлгэцүүд
+  widgets/    дундаа ашиглах жижиг widget-ууд
 test/         unit, өгөгдлийн сан, widget тест
 ```
 
@@ -61,6 +62,7 @@ test/         unit, өгөгдлийн сан, widget тест
 | Сан | Шалтгаан |
 |---|---|
 | `crypto` | Нууц үгийг PBKDF2-HMAC-SHA256 аргаар hash хийх |
+| `shared_preferences` | Нэвтэрсэн хэрэглэгчийн id-г хадгалах (нууц үг хадгалахгүй) |
 | `path` | Өгөгдлийн сангийн файлын замыг угсрах |
 | `sqflite_common_ffi` | SQLite-ийн тестийг төхөөрөмжгүй ажиллуулах (зөвхөн dev) |
 
@@ -72,8 +74,8 @@ package суулгах зэрэг ажлуудыг хийсэн, энэ README-�
 ## Явц
 
 - [x] Төсөл, хүснэгтийн схем, модель, системийн дүрэм, тест
-- [ ] Бүртгүүлэх, нэвтрэх, роль, router-ийн хамгаалалт
-- [ ] Хэрэглэгчийн хэсэг
+- [x] Бүртгүүлэх, нэвтрэх, роль, router-ийн хамгаалалт
+- [x] Хэрэглэгчийн хэсэг
 - [ ] Админы хэсэг, төлөвийн шилжилт
 - [ ] Firebase, Security Rules
 - [ ] Дэлгэцийн зураг, release APK, видео

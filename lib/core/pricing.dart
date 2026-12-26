@@ -1,11 +1,8 @@
 import 'app_config.dart';
 
-/// Жин × тариф, бүхэл төгрөгт дугуйлна. [AppConfig.minPrice]-аас багагүй.
-///
-/// Жин граммаар бүхэл тоо тул бутархайн нарийвчлалын алдаа гарахгүй:
-/// 1234 г × 2500₮ / 1000 = 3085₮.
+/// Жинг тарифаар үржүүлж үнэ бодно. 3000₮-өөс бага бол 3000₮ болгоно.
 int calculatePrice(int weightGrams, {int tariffPerKg = AppConfig.tariffPerKg}) {
-  // 500 нэмснээр бүхэл тоон хуваалт ойрын бүхэл рүү дугуйлна.
+  // 500 нэмж байгаа нь ойрын төгрөг рүү дугуйлах гэсэн юм.
   final price = (weightGrams * tariffPerKg + 500) ~/ 1000;
   return price < AppConfig.minPrice ? AppConfig.minPrice : price;
 }
